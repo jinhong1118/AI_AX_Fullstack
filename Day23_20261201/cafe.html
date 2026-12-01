@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="코딩카페 메뉴 안내, 오늘의 이벤트 및 온라인 사전 주문 페이지입니다.">
+  <title>코딩카페 | 메뉴 안내 및 주문</title>
+
+  <!-- 실무에서는 이 style 블록을 별도 CSS 파일(./assets/css/style.css)로 분리해 관리합니다 -->
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      color: #111;
+    }
+
+    .site-header__title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .site-header__hero {
+      margin: 16px 0 24px;
+    }
+
+    .site-header__hero img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 접근성(ul/li)은 유지하면서 시안처럼 불릿 제거 */
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 32px;
+    }
+
+    .menu-list__item {
+      margin-bottom: 16px;
+    }
+
+    .menu-list__item img {
+      object-fit: cover;
+      vertical-align: bottom;
+      margin-right: 6px;
+    }
+
+    /* 접근성(fieldset/legend)은 유지하면서 브라우저 기본 테두리 제거 */
+    .order-form__group {
+      border: 0;
+      padding: 0;
+      margin: 0 0 18px;
+    }
+
+    .order-form__group legend {
+      padding: 0;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .order-form__group label {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    .order-form__field {
+      margin-bottom: 16px;
+    }
+
+    .order-form__field label {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .order-form__field input {
+      padding: 4px 6px;
+      width: 220px;
+    }
+
+    .order-form__submit {
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1 class="site-header__title">
+      <!-- 인라인 SVG: 별도 파일 없이도 로고가 깨지지 않음 -->
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#d8d4cf" />
+        <circle cx="15" cy="16" r="9" fill="#6f4e37" />
+        <path d="M24 13h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#8c7b70" stroke-width="2.5" />
+      </svg>
+      코딩카페
+    </h1>
+    <p class="site-header__tagline">오늘도 맛있는 커피 한 잔!</p>
+    <p class="site-header__event">
+      오늘의 이벤트: <mark>신규</mark> <strong>아메리카노 1+1</strong>
+    </p>
+
+    <figure class="site-header__hero">
+      <!-- 개발/테스트용 공개 이미지 + 네트워크 오류 시 자동 폴백(onerror) 적용 -->
+      <img
+        src="https://picsum.photos/id/42/800/450"
+        alt="따뜻한 원목 테이블 위에 커피잔 두 개가 놓인 코딩카페 내부 전경"
+        width="800"
+        height="450"
+        fetchpriority="high"
+        onerror="this.onerror=null; this.src='https://placehold.co/800x450/eee/333?text=Coding+Cafe';"
+      >
+    </figure>
+  </header>
+
+  <main id="main-content">
+
+    <!-- 1. 메뉴 섹션 -->
+     
+    <section class="menu-section" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">메뉴</h2>
+
+      <ul class="menu-list">
+        <li class="menu-list__item" data-menu-id="americano" data-price="3000">
+          <img
+            src="https://picsum.photos/id/63/240/240"
+            alt="아메리카노"
+            width="240"
+            height="240"
+            loading="lazy"
+            decoding="async"
+            onerror="this.onerror=null; this.src='https://placehold.co/240x240/6f4e37/fff?text=Americano';"
+          >
+          <p></p>
+          <span class="menu-list__name">아메리카노</span> -
+          <strong class="menu-list__price">3,000원</strong>
+        </li>
+
+        <li class="menu-list__item" data-menu-id="caffe_latte" data-price="4000">
+          <!-- 시안 재현용 테스트 이미지 (실제 배포 시 카페라떼 사진으로 교체 필요) -->
+          <img
+            src="https://picsum.photos/id/225/240/240"
+            alt="카페라떼"
+            width="240"
+            height="240"
+            loading="lazy"
+            decoding="async"
+            onerror="this.onerror=null; this.src='https://placehold.co/240x240/8d6e63/fff?text=Caffe+Latte';"
+          >
+          <p></p>
+
+          <span class="menu-list__name">카페라떼</span> -
+          <strong class="menu-list__price">4,000원</strong>
+        </li>
+
+        <li class="menu-list__item" data-menu-id="vanilla_latte" data-price="4500">
+          <img
+            src="https://picsum.photos/id/431/240/240"
+            alt="라떼아트가 올려진 바닐라라떼"
+            width="240"
+            height="240"
+            loading="lazy"
+            decoding="async"
+            onerror="this.onerror=null; this.src='https://placehold.co/240x240/a1887f/fff?text=Vanilla+Latte';"
+          >
+          <p></p>
+          <span class="menu-list__name">바닐라라떼</span> -
+          <strong class="menu-list__price">4,500원</strong>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. 주문하기 섹션 -->
+    <section class="order-section" aria-labelledby="order-heading">
+      <h2 id="order-heading">주문하기</h2>
+
+      <form class="order-form" action="/api/v1/orders" method="post">
+        <fieldset class="order-form__group">
+          <legend>메뉴 선택</legend>
+
+          <input type="radio" id="menu-americano" name="menu" value="americano" checked required>
+          <label for="menu-americano">아메리카노</label>
+
+          <input type="radio" id="menu-caffe-latte" name="menu" value="caffe_latte">
+          <label for="menu-caffe-latte">카페라떼</label>
+
+          <input type="radio" id="menu-vanilla-latte" name="menu" value="vanilla_latte">
+          <label for="menu-vanilla-latte">바닐라라떼</label>
+        </fieldset>
+
+        <fieldset class="order-form__group">
+          <legend>사이즈 선택</legend>
+
+          <input type="radio" id="size-tall" name="size" value="tall" required>
+          <label for="size-tall">Tall</label>
+
+          <input type="radio" id="size-grande" name="size" value="grande" checked>
+          <label for="size-grande">Grande</label>
+
+          <input type="radio" id="size-venti" name="size" value="venti">
+          <label for="size-venti">Venti</label>
+        </fieldset>
+
+        <fieldset class="order-form__group">
+          <legend>추가 옵션 (여러 개 선택 가능)</legend>
+
+          <input type="checkbox" id="opt-shot" name="options" value="extra_shot">
+          <label for="opt-shot">샷 추가</label>
+
+          <input type="checkbox" id="opt-syrup" name="options" value="extra_syrup">
+          <label for="opt-syrup">시럽 추가</label>
+
+          <input type="checkbox" id="opt-whip" name="options" value="whipped_cream">
+          <label for="opt-whip">휘핑크림</label>
+        </fieldset>
+
+        <div class="order-form__field">
+          <label for="customer-name">주문자 이름</label>
+          <input
+            type="text"
+            id="customer-name"
+            name="customerName"
+            placeholder="이름"
+            autocomplete="name"
+            minlength="2"
+            maxlength="20"
+            required
+          >
+        </div>
+
+        <div class="order-form__field">
+          <label for="customer-phone">연락처</label>
+          <input
+            type="tel"
+            id="customer-phone"
+            name="customerPhone"
+            placeholder="010-1234-5678"
+            autocomplete="tel"
+            inputmode="tel"
+            pattern="01[0-9]-[0-9]{3,4}-[0-9]{4}"
+            title="010-1234-5678 형식으로 입력해 주세요."
+            required
+          >
+        </div>
+
+        <button type="submit" class="order-form__submit">주문하기</button>
+      </form>
+    </section>
+
+    <!-- 3. 주문 방법 섹션 -->
+    <section class="guide-section" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">주문 방법</h2>
+      <ol class="guide-list">
+        <li>메뉴를 고른다</li>
+        <li>사이즈와 옵션을 고른다</li>
+        <li>이름과 연락처를 입력한다</li>
+        <li>주문하기 버튼을 누른다</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- 4. 매장 안내 영역 -->
+  <footer class="store-info" aria-labelledby="store
