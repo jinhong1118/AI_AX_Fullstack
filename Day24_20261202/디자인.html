@@ -1,45 +1,87 @@
-<!-- 디자인.html -->
- <!DOCTYPE html>
- <html lang="en">
- <head>
+<!-- head디자인.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
- </head>
- <body>
-    <h1>디자인 CSS</h1>
-    <h3>각각 태그 안에 디자인을 하게 되면</h3>
-    <p>중복되는 스타일을 생김</p>
-    <p>중간에 빼먹은 스타일도 생긴다</p>
-    <p>요소(element)가 일어져서 내용이 안보임</p>
 
-    <h3>해결책</h3>
-    <p>스타일 설정을 태그와 분리시킴</p>
-    <p>head 안에 스타일설정으로 작성한다</p>
+    <!-- style태그 디자인 설정 -->
+    <style>
+        /*
+        ;(마침표)
 
-    <h2>글자 디자인</h2>
-    <h3>글씨 크기</h3>
-    <p style="font-size: 40px;">안녕하세여</p>
+        누구{
+            어떤디자인: 어떤 값;
+        }
 
-    <h3>글씨 굵기</h3>
-    <p style="font-weight: bold;">안녕하세요</p>
+        아래 디자인은 현재 body안에 있는 모든 p태그에
+        글씨 크기를 30px로 디자인한다.
+        */
+        p{
+            font-size: 30px;
+        }
+        /* 메모(주석)
+        - p 태그 중에서 3번만 글자색상 빨간색
 
-    <h2>Cascading Style Sheets</h2>
-    <p>HTML 구조를 잡았으니 색상, 크기, 여백, 스타일</p>
-    <p>사람 뼈(HTML) 스타일(피부색,안경,옷색상)</p>
-    
-    <hr>
+        style태그는 기본적으로 누구(기본적으로 태그명(<태그>)
+        )인식 하기때문에 앞에 기호가 붙는다.
+        */
+
+        #세번째p태그{
+            color: red;
+        }
+
+        #다섯번째p태그{
+            background-color: cornflowerblue;
+        }
+
+        /* #바로 뒤에 숫자는 인식을 못한다 */
+        #li4{
+            font-weight: bold;
+            font-size: 25px;
+        }
+        /* 마우스를 태그위에 올리면 동작하는 디자인 */
+        #li4:hover{
+            /* 마우스가 태그 위에 올라가면 배경색변경 */
+            background-color: lightpink;
+        }
+
+    </style>
+
+</head>
+<body>
+    <p>1</p>
+    <p>2</p>
+    <p id="세번째p태그">3</p>
+    <p>4</p>
+    <p id="다섯번째p태그">5</p>
+
     <br>
-    <h2>배경색 지정하기</h2>
-    <p style="background-color: blue;">p태그 배경색</p> 
-    <ul style="background-color: pink;">
-        <li>
-            <li>css</li>
-            <li>JS</li>
-            <li>react</li>
-        </li>
-    </ul>   
+    <hr>
 
-    <p style="background-color: blue;"></pstyle> 위에 배경색을 그대로 사용</p>
- </body>
- </html>
+    <h3>font-weight는 그냥 글자를 굵게 함</h3>
+    <h3>strong 태그는 글자를 굵게하면서 의미부여까지함</h3>
+    <ul>
+        <li>마라탕</li>
+        <li>곱창전골</li>
+        <li>김치삼겹살</li>
+        <li id="li4">족발,막국수</li>
+    </ul>
+
+
+    <h1>CSS - 선택자(selector)</h1>
+    <p>어떤 태그를 선택 디자인(꾸밀지) 선택하는 것! </p>
+
+    <h2>선택자 - id</h2>
+    <p>이름표를 붙여서 디자인 할 수있게 선택!</p>
+
+    <h2>CSS (꾸밀때) 핵심 3가지</h2>
+    <ul>
+        <li>누구를? (어떤태그)</li>
+        <li>어떤디자인? (배경?폰트?테두리?)</li>
+        <li>어떻게 값? (red,30px,점선)</li>
+    </ul>
+
+</body>
+</html>
